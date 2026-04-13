@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lexicon. Typographic mood boards generated from a feeling. Type any word and get font pairings that match its mood, from cozy to cyberpunk.">
+    <meta name="theme-color" content="#050507">
+    <meta name="author" content="Noah">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Lexicon. Typographic Mood Boards">
+    <meta property="og:description" content="Type any word and get font pairings that match its mood.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lexicon">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lexicon. Typographic Mood Boards">
+    <meta name="twitter:description" content="Type any word and get font pairings that match its mood.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050507'/%3E%3Ctext x='50%25' y='50%25' font-family='Georgia,serif' font-size='22' font-weight='700' fill='white' text-anchor='middle' dominant-baseline='central'%3EL%3C/text%3E%3C/svg%3E">
+    <title>Lexicon. Typographic Mood Boards</title>
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&family=Inconsolata:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Bricolage Grotesque"', 'sans-serif'],
+                        serif: ['"Newsreader"', 'serif'],
+                    },
+                    colors: {
+                        ui: {
+                            base: '#050507',
+                            surface: '#0f0f13',
+                            border: '#1a1a24',
+                            muted: '#6b6b78',
+                            accent: '#ffffff'
+                        }
+                    },
+                    transitionTimingFunction: {
+                        'out-expo': 'cubic-bezier(0.19, 1, 0.22, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Typography System */
+        body { font-family: 'Bricolage Grotesque', sans-serif; background-color: #050507; color: #ffffff; overflow-x: hidden; }
+
+        /* Atmospheric Grain */
+        .grain::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: screen;
+        }
+
+        /* Ambient Glows */
+        .ambient-glow {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050507; border-left: 1px solid #1a1a24; }
+        ::-webkit-scrollbar-thumb { background: #1a1a24; border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: #333344; }
+
+        /* Card Hover Effects */
+        .vibe-card {
+            transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1), border-color 0.4s ease;
+        }
+        .vibe-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255,255,255,0.2);
+        }
+        .card-overlay {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .vibe-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Form Input overrides */
+        input:focus { outline: none; }
+
+        /* Swatch Pattern */
+        .swatch-grid {
+            background-image: radial-gradient(rgba(0,0,0,0.1) 1px, transparent 1px);
+            background-size: 8px 8px;
+        }
+
+        /* Keyboard focus ring - only visible on keyboard navigation, not mouse */
+        *:focus { outline: none; }
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+        input#vibe-search:focus-visible {
+            outline: none;
+        }
+
+        /* Smooth scroll for anchor navigation */
+        html { scroll-behavior: smooth; }
+
+        /* Prevent horizontal scroll artifacts */
+        body { min-width: 320px; }
+
+    </style>
+</head>
+<body class="grain antialiased min-h-screen flex flex-col selection:bg-white selection:text-black">
+
+
+    <div class="ambient-glow top-[-200px] left-[-200px]"></div>
+    <div class="ambient-glow top-[40%] right-[-300px] opacity-50"></div>
+
+
+    <a href="#vibe-search" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-black focus:font-mono focus:text-sm">Skip to search</a>
+
+    <header class="fixed top-0 w-full z-40 bg-ui-base/80 backdrop-blur-xl border-b border-ui-border">
+        <div class="max-w-[1600px] mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <a href="#" class="nav-link text-xl font-bold tracking-tight text-white flex items-center gap-2" data-view="gallery" aria-label="Lexicon home">
+                    <i class="ph-fill ph-swatches text-white" aria-hidden="true"></i>
+                    Lexicon
+                </a>
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-ui-muted" aria-label="Primary">
+                    <a href="#" class="nav-link text-white transition-colors" data-view="gallery">Gallery</a>
+                    <a href="#" class="nav-link hover:text-white transition-colors" data-view="typefaces">Typefaces</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <button id="header-search-btn" class="w-8 h-8 rounded-sm border border-ui-border flex items-center justify-center hover:border-white transition-colors group" aria-label="Focus search">
+                    <i class="ph ph-magnifying-glass text-ui-muted group-hover:text-white transition-colors" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+
+    <main class="flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 pt-32 pb-24 z-10 relative">
+
+        <!-- ============ GALLERY VIEW ============ -->
+        <div id="view-gallery">
+            <section class="mb-16 reveal">
+                <div class="max-w-4xl">
+                    <label for="vibe-search" class="block text-xs uppercase tracking-[0.2em] text-ui-muted mb-4 font-semibold">Generate / Search</label>
+                    <div class="relative group">
+                        <span class="absolute left-0 top-1/2 -translate-y-1/2 text-ui-muted text-4xl sm:text-6xl font-light" aria-hidden="true">/</span>
+                        <input
+                            type="text"
+                            id="vibe-search"
+                            placeholder="type a feeling..."
+                            class="w-full bg-transparent text-4xl sm:text-6xl lg:text-7xl font-light tracking-tight text-white placeholder-ui-muted/60 pb-4 pl-8 sm:pl-12 border-b border-ui-border transition-colors group-hover:border-ui-muted focus:border-white focus:outline-none"
+                            autocomplete="off"
+                            spellcheck="false"
+                            aria-describedby="search-hint search-info"
+                        >
+                        <div class="absolute right-0 bottom-6 flex items-center gap-2 opacity-0 group-focus-within:opacity-100 transition-opacity" aria-hidden="true">
+                            <kbd class="hidden sm:inline-block px-2 py-1 bg-ui-surface border border-ui-border rounded-sm text-xs text-ui-muted font-mono">Enter</kbd>
+                        </div>
+                    </div>
+                    <p id="search-hint" class="mt-4 text-xs font-mono text-ui-muted/80">Try: <button type="button" class="search-suggestion underline-offset-4 hover:text-white hover:underline transition-colors" data-q="melancholy">melancholy</button>, <button type="button" class="search-suggestion underline-offset-4 hover:text-white hover:underline transition-colors" data-q="cyberpunk">cyberpunk</button>, <button type="button" class="search-suggestion underline-offset-4 hover:text-white hover:underline transition-colors" data-q="cozy">cozy</button>, <button type="button" class="search-suggestion underline-offset-4 hover:text-white hover:underline transition-colors" data-q="hell">hell</button>, <button type="button" class="search-suggestion underline-offset-4 hover:text-white hover:underline transition-colors" data-q="earth">earth</button>, <button type="button" class="search-suggestion underline-offset-4 hover:text-white hover:underline transition-colors" data-q="dark academia">dark academia</button></p>
+                    <p id="search-info" class="hidden mt-4 text-sm font-mono text-ui-muted leading-relaxed" role="status" aria-live="polite">
+                        <i id="search-info-icon" class="ph ph-circle-notch align-middle mr-2" aria-hidden="true"></i><span id="search-info-text"></span>
+                    </p>
+                </div>
+
+
+                <div class="mt-8 flex items-center gap-3 overflow-x-auto pb-4 no-scrollbar border-b border-ui-border" id="filter-row" role="tablist" aria-label="Filter by category">
+                    <button class="filter-btn px-4 py-1.5 rounded-sm bg-white text-black text-sm font-medium whitespace-nowrap transition-transform active:scale-95" data-filter="all" role="tab" aria-selected="true">All Vibes</button>
+                    <button class="filter-btn px-4 py-1.5 rounded-sm border border-ui-border bg-ui-surface text-ui-muted hover:text-white hover:border-ui-muted text-sm font-medium whitespace-nowrap transition-all active:scale-95" data-filter="Brutalist" role="tab" aria-selected="false">Brutalist</button>
+                    <button class="filter-btn px-4 py-1.5 rounded-sm border border-ui-border bg-ui-surface text-ui-muted hover:text-white hover:border-ui-muted text-sm font-medium whitespace-nowrap transition-all active:scale-95" data-filter="Editorial" role="tab" aria-selected="false">Editorial</button>
+                    <button class="filter-btn px-4 py-1.5 rounded-sm border border-ui-border bg-ui-surface text-ui-muted hover:text-white hover:border-ui-muted text-sm font-medium whitespace-nowrap transition-all active:scale-95" data-filter="Ethereal" role="tab" aria-selected="false">Ethereal</button>
+                    <button class="filter-btn px-4 py-1.5 rounded-sm border border-ui-border bg-ui-surface text-ui-muted hover:text-white hover:border-ui-muted text-sm font-medium whitespace-nowrap transition-all active:scale-95" data-filter="Cyberpunk" role="tab" aria-selected="false">Cyberpunk</button>
+                    <button class="filter-btn px-4 py-1.5 rounded-sm border border-ui-border bg-ui-surface text-ui-muted hover:text-white hover:border-ui-muted text-sm font-medium whitespace-nowrap transition-all active:scale-95" data-filter="Nostalgic" role="tab" aria-selected="false">Nostalgic</button>
+                    <div class="h-4 w-[1px] bg-ui-border mx-2" aria-hidden="true"></div>
+                    <button id="advanced-btn" class="flex items-center gap-2 text-xs uppercase tracking-widest text-ui-muted hover:text-white transition-colors whitespace-nowrap" aria-expanded="false" aria-controls="advanced-panel">
+                        <i class="ph ph-faders" aria-hidden="true"></i>
+                        Advanced
+                    </button>
+                </div>
+
+                <div id="advanced-panel" class="hidden border-b border-ui-border py-4 px-2 flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-sm">
+                    <label class="flex items-center gap-3 text-ui-muted hover:text-white cursor-pointer select-none transition-colors">
+                        <input type="checkbox" id="dark-mode-toggle" class="accent-white w-4 h-4 cursor-pointer">
+                        <span>Dark backgrounds only</span>
+                    </label>
+                    <label class="flex items-center gap-3 text-ui-muted select-none">
+                        <span>Sort:</span>
+                        <select id="sort-select" class="bg-ui-surface border border-ui-border text-white px-3 py-1.5 text-sm font-mono cursor-pointer focus:outline-none focus:border-white hover:border-ui-muted transition-colors">
+                            <option value="default">Default</option>
+                            <option value="newest">Newest</option>
+                            <option value="contrast">Contrast</option>
+                        </select>
+                    </label>
+                </div>
+            </section>
+
+
+            <section id="vibe-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
+            </section>
+
+
+            <section class="mt-20 flex justify-center reveal" id="load-more-section">
+                <button id="load-more-btn" class="flex items-center gap-3 px-8 py-4 rounded-sm bg-ui-surface border border-ui-border text-white hover:bg-white hover:text-black transition-all group">
+                    <span class="font-medium tracking-wide text-sm uppercase">Load More Vibes</span>
+                    <i class="ph ph-arrow-down group-hover:translate-y-1 transition-transform"></i>
+                </button>
+            </section>
+        </div>
+
+        <!-- ============ TYPEFACES VIEW ============ -->
+        <div id="view-typefaces" class="hidden">
+            <section class="mb-12">
+                <div class="border-b border-ui-border pb-6 mb-10">
+                    <span class="block text-xs uppercase tracking-[0.2em] text-ui-muted mb-4 font-semibold">Library</span>
+                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-white">Typefaces</h2>
+                </div>
+            </section>
+
+            <section id="typefaces-list" class="space-y-0">
+            </section>
+        </div>
+
+    </main>
+
+    <div id="copy-toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 bg-[#0f0f13] border border-[#1a1a24] text-white font-mono text-sm px-6 py-3 opacity-0 pointer-events-none transition-opacity duration-300">
+        CSS copied to clipboard
+    </div>
+
+
+    <script>
+        // =============================================
+        // VIBE_CONFIGS
+        // =============================================
+        const VIBE_CONFIGS = [
+            {
+                id: '#VIBE_001',
+                name: 'Melancholy Elegance',
+                category: 'Ethereal',
+                bg: '#e6e2dd',
+                border: '#d1ccc5',
+                textColor: '#2b2b2b',
+                accentColor: '#8c857b',
+                h1Font: 'Cormorant Garamond Italic',
+                h1FontFamily: "'Cormorant Garamond', serif",
+                h1Style: 'italic',
+                h1Weight: 'font-normal',
+                bodyFont: 'Newsreader Regular',
+                bodyFontFamily: "'Newsreader', serif",
+                bodyWeight: 'font-normal',
+                sampleHeading: 'Silence is a canvas.',
+                sampleBody: 'The subtle art of leaving empty spaces to let the meaning breathe.',
+                palette: ['#2b2b2b', '#8c857b', '#e6e2dd'],
+                cssSnippet: "font-family: 'Cormorant Garamond', serif;\nfont-style: italic;\nfont-weight: 400;\ncolor: #2b2b2b;\nbackground-color: #e6e2dd;\nletter-spacing: -0.02em;"
+            },
+            {
+                id: '#VIBE_002',
+                name: 'Maximum Impact',
+                category: 'Brutalist',
+                bg: '#ff4d00',
+                border: '#cc3e00',
+                textColor: '#000000',
+                accentColor: '#ffffff',
+                h1Font: 'Bricolage Black',
+                h1FontFamily: "'Bricolage Grotesque', sans-serif",
+                h1Style: 'normal',
+                h1Weight: 'font-black',
+                bodyFont: 'Bricolage Bold',
+                bodyFontFamily: "'Bricolage Grotesque', sans-serif",
+                bodyWeight: 'font-bold',
+                sampleHeading: 'Loud Clear',
+                sampleBody: 'Unapologetic structural forms demanding immediate attention.',
+                palette: ['#000000', '#ffffff', '#ff4d00'],
+                cssSnippet: "font-family: 'Bricolage Grotesque', sans-serif;\nfont-weight: 900;\ntext-transform: uppercase;\ncolor: #000000;\nbackground-color: #ff4d00;\nletter-spacing: -0.05em;"
+            },
+            {
+                id: '#VIBE_003',
+                name: 'Terminal Output',
+                category: 'Cyberpunk',
+                bg: '#0a1118',
+                border: '#1a2b3c',
+                textColor: '#00ffcc',
+                accentColor: '#ffffff',
+                h1Font: 'JetBrains Mono',
+                h1FontFamily: "'JetBrains Mono', monospace",
+                h1Style: 'normal',
+                h1Weight: 'font-bold',
+                bodyFont: 'Inter Regular',
+                bodyFontFamily: "'Inter', sans-serif",
+                bodyWeight: 'font-normal',
+                sampleHeading: 'DATA_ STREAM',
+                sampleBody: 'Information density prioritized over decorative elements.',
+                palette: ['#00ffcc', '#1a2b3c', '#0a1118'],
+                cssSnippet: "font-family: 'JetBrains Mono', monospace;\nfont-weight: 700;\ncolor: #00ffcc;\nbackground-color: #0a1118;\nletter-spacing: 0;\ntext-transform: uppercase;"
+            },
+            {
+                id: '#VIBE_004',
+                name: 'Breathable Space',
+                category: 'Ethereal',
+                bg: '#fafaf9',
+                border: '#e5e5e5',
+                textColor: '#333333',
+                accentColor: '#a3a3a3',
+                h1Font: 'Inter Light',
+                h1FontFamily: "'Inter', sans-serif",
+                h1Style: 'normal',
+                h1Weight: 'font-light',
+                bodyFont: 'Inter Regular',
+                bodyFontFamily: "'Inter', sans-serif",
+                bodyWeight: 'font-normal',
+                sampleHeading: 'Clarity.',
+                sampleBody: 'Removing everything that is not absolutely essential.',
+                palette: ['#333333', '#a3a3a3', '#fafaf9'],
+                cssSnippet: "font-family: 'Inter', sans-serif;\nfont-weight: 300;\ncolor: #333333;\nbackground-color: #fafaf9;\nletter-spacing: 0.05em;"
+            },
+            {
+                id: '#VIBE_005',
+                name: 'Heritage Print',
+                category: 'Nostalgic',
+                bg: '#2a3b2b',
+                border: '#1d2a1e',
+                textColor: '#f4e8d3',
+                accentColor: '#8b9e6b',
+                h1Font: 'DM Serif Display',
+                h1FontFamily: "'DM Serif Display', serif",
+                h1Style: 'normal',
+                h1Weight: 'font-normal',
+                bodyFont: 'Newsreader Regular',
+                bodyFontFamily: "'Newsreader', serif",
+                bodyWeight: 'font-normal',
+                sampleHeading: 'Est. 1984',
+                sampleBody: 'Classic proportions rooted in traditional craft.',
+                palette: ['#f4e8d3', '#8b9e6b', '#2a3b2b'],
+                cssSnippet: "font-family: 'DM Serif Display', serif;\nfont-weight: 400;\ncolor: #f4e8d3;\nbackground-color: #2a3b2b;\ntext-transform: uppercase;\nletter-spacing: 0.1em;"
+            },
+            {
+                id: '#VIBE_006',
+                name: 'App Interface',
+                category: 'Brutalist',
+                bg: '#5200ff',
+                border: '#3e00cc',
+                textColor: '#ffffff',
+                accentColor: '#ccff00',
+                h1Font: 'Space Grotesk Bold',
+                h1FontFamily: "'Space Grotesk', sans-serif",
+                h1Style: 'normal',
+                h1Weight: 'font-bold',
+                bodyFont: 'Space Mono',
+                bodyFontFamily: "'Space Mono', monospace",
+                bodyWeight: 'font-normal',
+                sampleHeading: 'Primary Action',
+                sampleBody: 'Bold functional design for modern digital products.',
+                palette: ['#ffffff', '#ccff00', '#5200ff'],
+                cssSnippet: "font-family: 'Space Grotesk', sans-serif;\nfont-weight: 700;\ncolor: #ffffff;\nbackground-color: #5200ff;\nborder-radius: 2px;"
+            },
+            {
+                id: '#VIBE_007',
+                name: 'Gilded Serif',
+                category: 'Editorial',
+                bg: '#1a1410',
+                border: '#2e2518',
+                textColor: '#d4a853',
+                accentColor: '#f5e6c8',
+                h1Font: 'Playfair Display',
+                h1FontFamily: "'Playfair Display', serif",
+                h1Style: 'normal',
+                h1Weight: 'font-bold',
+                bodyFont: 'Inter Light',
+                bodyFontFamily: "'Inter', sans-serif",
+                bodyWeight: 'font-light',
+                sampleHeading: 'Golden Hour',
+                sampleBody: 'Where luxury meets restrained editorial confidence.',
+                palette: ['#d4a853', '#f5e6c8', '#1a1410'],
+                cssSnippet: "font-family: 'Playfair Display', serif;\nfont-weight: 700;\ncolor: #d4a853;\nbackground-color: #1a1410;\nletter-spacing: 0.02em;"
+            },
+            {
+                id: '#VIBE_008',
+                name: 'Neon Grid',
+                category: 'Cyberpunk',
+                bg: '#0d0017',
+                border: '#1a002e',
+                textColor: '#ff00ff',
+                accentColor: '#00ffff',
+                h1Font: 'Space Mono',
+                h1FontFamily: "'Space Mono', monospace",
+                h1Style: 'normal',
+                h1Weight: 'font-bold',
+                bodyFont: 'Space Grotesk',
+                bodyFontFamily: "'Space Grotesk', sans-serif",
+                bodyWeight: 'font-light',
+                sampleHeading: 'Neon Pulse',
+                sampleBody: 'Electric frequencies humming through the data grid.',
+                palette: ['#ff00ff', '#00ffff', '#0d0017'],
+                cssSnippet: "font-family: 'Space Mono', monospace;\nfont-weight: 700;\ncolor: #ff00ff;\nbackground-color: #0d0017;\ntext-shadow: 0 0 20px #ff00ff80;"
+            },
+            {
+                id: '#VIBE_009',
+                name: 'Warm Embers',
+                category: 'Nostalgic',
+                bg: '#2c1810',
+                border: '#3d2419',
+                textColor: '#f0c8a0',
+                accentColor: '#e07040',
+                h1Font: 'DM Serif Display',
+                h1FontFamily: "'DM Serif Display', serif",
+                h1Style: 'normal',
+                h1Weight: 'font-normal',
+                bodyFont: 'Newsreader Regular',
+                bodyFontFamily: "'Newsreader', serif",
+                bodyWeight: 'font-normal',
+                sampleHeading: 'Slow Burn',
+                sampleBody: 'The warmth of fading light on weathered surfaces.',
+                palette: ['#f0c8a0', '#e07040', '#2c1810'],
+                cssSnippet: "font-family: 'DM Serif Display', serif;\nfont-weight: 400;\ncolor: #f0c8a0;\nbackground-color: #2c1810;\nletter-spacing: 0.01em;"
+            },
+            {
+                id: '#VIBE_010',
+                name: 'Arctic Void',
+                category: 'Ethereal',
+                bg: '#f0f4f8',
+                border: '#d0dce8',
+                textColor: '#1a2a3a',
+                accentColor: '#7090b0',
+                h1Font: 'Space Grotesk Light',
+                h1FontFamily: "'Space Grotesk', sans-serif",
+                h1Style: 'normal',
+                h1Weight: 'font-light',
+                bodyFont: 'Inter Regular',
+                bodyFontFamily: "'Inter', sans-serif",
+                bodyWeight: 'font-normal',
+                sampleHeading: 'Still Air',
+                sampleBody: 'Precision in negative space and calculated restraint.',
+                palette: ['#1a2a3a', '#7090b0', '#f0f4f8'],
+                cssSnippet: "font-family: 'Space Grotesk', sans-serif;\nfont-weight: 300;\ncolor: #1a2a3a;\nbackground-color: #f0f4f8;\nletter-spacing: 0.04em;"
+            },
+            {
+                id: '#VIBE_011',
+                name: 'Candy Machine',
+                category: 'Brutalist',
+                bg: '#ffe0f0',
+                border: '#ffb0d0',
+                textColor: '#ff1493',
+                accentColor: '#8b00ff',
+                h1Font: 'Bricolage Black',
+                h1FontFamily: "'Bricolage Grotesque', sans-serif",
+                h1Style: 'normal',
+                h1Weight: 'font-black',
+                bodyFont: 'Space Grotesk',
+                bodyFontFamily: "'Space Grotesk', sans-serif",
+                bodyWeight: 'font-normal',
+                sampleHeading: 'Pop Fizz',
+                sampleBody: 'Playful energy bursting from every letterform.',
+                palette: ['#ff1493', '#8b00ff', '#ffe0f0'],
+                cssSnippet: "font-family: 'Bricolage Grotesque', sans-serif;\nfont-weight: 900;\ncolor: #ff1493;\nbackground-color: #ffe0f0;\nletter-spacing: -0.02em;"
+            },
+            {
+                id: '#VIBE_012',
+                name: 'Ink on Bone',
+                category: 'Editorial',
+                bg: '#0e0e0e',
+                border: '#1c1c1c',
+                textColor: '#f5f5f0',
+                accentColor: '#888888',
+                h1Font: 'Cormorant Garamond',
+                h1FontFamily: "'Cormorant Garamond', serif",
+                h1Style: 'italic',
+                h1Weight: 'font-semibold',
+                bodyFont: 'Inter Light',
+                bodyFontFamily: "'Inter', sans-serif",
+                bodyWeight: 'font-light',
+                sampleHeading: 'After Dark',
+                sampleBody: 'Stark contrasts and timeless editorial weight.',
+                palette: ['#f5f5f0', '#888888', '#0e0e0e'],
+                cssSnippet: "font-family: 'Cormorant Garamond', serif;\nfont-style: italic;\nfont-weight: 600;\ncolor: #f5f5f0;\nbackground-color: #0e0e0e;\nletter-spacing: 0.01em;"
+            },
+            {
+                id: '#VIBE_013',
+                name: 'Sunlit Page',
+                category: 'Editorial',
+                bg: '#fdf6e3',
+                border: '#e8dcc8',
+                textColor: '#3b2e1a',
+                accentColor: '#a08050',
+                h1Font: 'Playfair Display Italic',
+                h1FontFamily: "'Playfair Display', serif",
+                h1Style: 'italic',
+                h1Weight: 'font-normal',
+                bodyFont: 'Newsreader Regular',
+                bodyFontFamily: "'Newsreader', serif",
+                bodyWeight: 'font-normal',
+                sampleHeading: 'Chapter One',
+                sampleBody: 'Warm paper tones and classic literary typesetting.',
+                palette: ['#3b2e1a', '#a08050', '#fdf6e3'],
+                cssSnippet: "font-family: 'Playfair Display', serif;\nfont-style: italic;\nfont-weight: 400;\ncolor: #3b2e1a;\nbackground-color: #fdf6e3;\nline-height: 1.6;"
+            },
+            {
+                id: '#VIBE_014',
+                name: 'Signal Lost',
+                category: 'Cyberpunk',
+                bg: '#0f0f0f',
+                border: '#222222',
+                textColor: '#ff3333',
+                accentColor: '#333333',
+                h1Font: 'Inconsolata Bold',
+                h1FontFamily: "'Inconsolata', monospace",
+                h1Style: 'normal',
+                h1Weight: 'font-bold',
+                bodyFont: 'Space Grotesk',
+                bodyFontFamily: "'Space Grotesk', sans-serif",
+                bodyWeight: 'font-normal',
+                sampleHeading: 'ERR_404',
+                sampleBody: 'When systems fail, the interface reveals itself.',
+                palette: ['#ff3333', '#333333', '#0f0f0f'],
+                cssSnippet: "font-family: 'Inconsolata', monospace;\nfont-weight: 700;\ncolor: #ff3333;\nbackground-color: #0f0f0f;\ntext-transform: uppercase;"
+            },
+            {
+                id: '#VIBE_015',
+                name: 'Faded Postcard',
+                category: 'Nostalgic',
+                bg: '#e8ddd0',
+                border: '#d0c4b0',
+                textColor: '#5a4a3a',
+                accentColor: '#b08060',
+                h1Font: 'DM Serif Display',
+                h1FontFamily: "'DM Serif Display', serif",
+                h1Style: 'normal',
+                h1Weight: 'font-normal',
+                bodyFont: 'Newsreader Regular',
+                bodyFontFamily: "'Newsreader', serif",
+                bodyWeight: 'font-normal',
+                sampleHeading: 'Wish You Were',
+                sampleBody: 'Sun-bleached colors and handwritten sentiment.',
+                palette: ['#5a4a3a', '#b08060', '#e8ddd0'],
+                cssSnippet: "font-family: 'DM Serif Display', serif;\nfont-weight: 400;\ncolor: #5a4a3a;\nbackground-color: #e8ddd0;\nletter-spacing: 0.02em;"
+            },
+            {
+                id: '#VIBE_016',
+                name: 'White Noise',
+                category: 'Ethereal',
+                bg: '#ffffff',
+                border: '#eeeeee',
+                textColor: '#111111',
+                accentColor: '#cccccc',
+                h1Font: 'Space Grotesk Light',
+                h1FontFamily: "'Space Grotesk', sans-serif",
+                h1Style: 'normal',
+                h1Weight: 'font-light',
+                bodyFont: 'Inter Light',
+                bodyFontFamily: "'Inter', sans-serif",
+                bodyWeight: 'font-light',
+                sampleHeading: 'Less More',
+                sampleBody: 'The quietest design speaks the loudest truth.',
+                palette: ['#111111', '#cccccc', '#ffffff'],
+                cssSnippet: "font-family: 'Space Grotesk', sans-serif;\nfont-weight: 300;\ncolor: #111111;\nbackground-color: #ffffff;\nletter-spacing: 0.03em;"
+            },
+            {
+                id: '#VIBE_017',
+                name: 'Concrete Wall',
+                category: 'Brutalist',
+                bg: '#c8c0b8',
+                border: '#a8a098',
+                textColor: '#1a1a1a',
+                accentColor: '#ff0000',
+                h1Font: 'Space Grotesk Bold',
+                h1FontFamily: "'Space Grotesk', sans-serif",
+                h1Style: 'normal',
+                h1Weight: 'font-bold',
+                bodyFont: 'Space Mono',
+                bodyFontFamily: "'Space Mono', monospace",
+                bodyWeight: 'font-normal',
+                sampleHeading: 'Raw Form',
+                sampleBody: 'Exposed structure without pretense or ornament.',
+                palette: ['#1a1a1a', '#ff0000', '#c8c0b8'],
+                cssSnippet: "font-family: 'Space Grotesk', sans-serif;\nfont-weight: 700;\ncolor: #1a1a1a;\nbackground-color: #c8c0b8;\ntext-transform: uppercase;\nletter-spacing: 0.08em;"
+            },
+            {
+                id: '#VIBE_018',
+                name: 'Deep Ocean',
+                category: 'Ethereal',
+                bg: '#0a1628',
+                border: '#152238',
+                textColor: '#88bbdd',
+                accentColor: '#4488aa',
+                h1Font: 'Cormorant Garamond',
+                h1FontFamily: "'Cormorant Garamond', serif",
+                h1Style: 'normal',
+                h1Weight: 'font-normal',
+                bodyFont: 'Inter Light',
+                bodyFontFamily: "'Inter', sans-serif",
+                bodyWeight: 'font-light',
+                sampleHeading: 'Depths Below',
+                sampleBody: 'Cold currents carrying whispers of the unseen.',
+                palette: ['#88bbdd', '#4488aa', '#0a1628'],
+                cssSnippet: "font-family: 'Cormorant Garamond', serif;\nfont-weight: 400;\ncolor: #88bbdd;\nbackground-color: #0a1628;\nline-height: 1.5;"
+            }
+        ];
+
+        // =============================================
+        // ATTRIBUTE TAG SYSTEM
+        // Each vibe is tagged with attribute tags. Every tag has a list of
+        // signal words. A query's semantic blob activates tags based on
+        // signal-word matches, and vibes are ranked by total activation.
+        // This replaces the old fixed-profile system so ANY word can resolve
+        // to the best-fitting combination of vibes, with no overlap collapse
+        // between opposites (hot and cold activate entirely different tags).
+        // =============================================
+        const VIBE_TAGS = [
+            // 0 Melancholy Elegance (cream+dark, cormorant italic)
+            ['warm', 'elegant', 'melancholic', 'romantic', 'delicate', 'dreamy', 'nostalgic', 'literary'],
+            // 1 Maximum Impact (orange, bricolage black)
+            ['hot', 'bright', 'bold', 'energetic', 'intense', 'dramatic', 'loud', 'angry'],
+            // 2 Terminal Output (dark teal, jetbrains mono)
+            ['dark', 'cool', 'cyber', 'futuristic', 'minimal', 'industrial', 'serious'],
+            // 3 Breathable Space (white, inter light)
+            ['bright', 'cool', 'minimal', 'calm', 'delicate', 'peaceful', 'gentle'],
+            // 4 Heritage Print (dark green, dm serif)
+            ['warm', 'earthy', 'vintage', 'rustic', 'nostalgic', 'serious', 'literary'],
+            // 5 App Interface (purple+lime, space grotesk bold)
+            ['bold', 'energetic', 'futuristic', 'electric', 'playful', 'dramatic', 'cyber'],
+            // 6 Gilded Serif (dark+gold, playfair)
+            ['warm', 'dark', 'elegant', 'luxurious', 'ornate', 'dramatic', 'serious', 'romantic'],
+            // 7 Neon Grid (dark+magenta, space mono)
+            ['dark', 'hot', 'electric', 'cyber', 'intense', 'futuristic', 'dramatic'],
+            // 8 Warm Embers (brown+amber, dm serif + newsreader)
+            ['warm', 'earthy', 'cozy', 'vintage', 'intimate', 'romantic', 'rustic', 'nostalgic'],
+            // 9 Arctic Void (pale blue, space grotesk light)
+            ['cool', 'icy', 'minimal', 'calm', 'dreamy', 'delicate', 'lonely'],
+            // 10 Candy Machine (pink, bricolage black)
+            ['bright', 'warm', 'playful', 'happy', 'bold', 'whimsical', 'energetic'],
+            // 11 Ink on Bone (dark+cream, cormorant italic)
+            ['dark', 'gothic', 'elegant', 'melancholic', 'dramatic', 'serious', 'evil', 'literary'],
+            // 12 Sunlit Page (cream, playfair italic)
+            ['warm', 'bright', 'elegant', 'romantic', 'nostalgic', 'delicate', 'literary'],
+            // 13 Signal Lost (dark+red, inconsolata)
+            ['dark', 'hot', 'intense', 'cyber', 'industrial', 'dramatic', 'evil', 'angry'],
+            // 14 Faded Postcard (sand, dm serif + newsreader)
+            ['warm', 'vintage', 'nostalgic', 'gentle', 'calm', 'rustic', 'delicate'],
+            // 15 White Noise (white, space grotesk light + inter light)
+            ['bright', 'cool', 'minimal', 'calm', 'delicate', 'peaceful'],
+            // 16 Concrete Wall (beige+red, space grotesk bold + space mono)
+            ['bold', 'industrial', 'earthy', 'serious', 'dramatic', 'intense'],
+            // 17 Deep Ocean (dark blue, cormorant + inter light)
+            ['dark', 'cool', 'melancholic', 'dreamy', 'elegant', 'mysterious', 'lonely'],
+        ];
+
+        // Tag -> list of signal words. Adding a new tag is a one-line change.
+        const TAG_SIGNALS = {
+            // ---- temperature ----
+            hot: ['hot', 'burning', 'fire', 'flame', 'flaming', 'scorching', 'searing', 'fiery',
+                  'inferno', 'burn', 'burned', 'sizzling', 'scalding', 'boiling', 'blazing',
+                  'molten', 'lava', 'heat', 'heated', 'torrid', 'volcanic', 'blaze', 'ember',
+                  'ash', 'smoke', 'combustion', 'ignite', 'kindle', 'smoldering', 'smolder'],
+            warm: ['warm', 'warmth', 'cozy', 'snug', 'toasty', 'amber', 'honey', 'golden',
+                   'comforting', 'mild', 'temperate', 'lukewarm', 'balmy', 'hearth'],
+            cool: ['cool', 'cooling', 'fresh', 'breezy', 'refreshing'],
+            cold: ['cold', 'chilly', 'chill', 'frigid', 'brisk', 'crisp', 'wintry', 'bitter'],
+            icy: ['icy', 'ice', 'frozen', 'frost', 'frosty', 'glacial', 'arctic', 'polar',
+                  'snow', 'snowy', 'frostbite', 'tundra', 'iceberg'],
+
+            // ---- light ----
+            bright: ['bright', 'brilliant', 'radiant', 'vivid', 'luminous', 'shining', 'shine',
+                     'dazzling', 'glowing', 'sunny', 'sunshine', 'sparkling', 'gleaming',
+                     'sunlit', 'sunbeam', 'daylight', 'illuminated', 'lit'],
+            dark: ['dark', 'gloomy', 'shadow', 'shadows', 'shadowy', 'murky', 'black',
+                   'pitch', 'midnight', 'obscure', 'tenebrous', 'nocturnal', 'unlit',
+                   'blackness', 'darkness'],
+
+            // ---- energy ----
+            energetic: ['energetic', 'lively', 'dynamic', 'vigorous', 'vibrant', 'active',
+                        'spirited', 'animated', 'buoyant', 'hyperactive', 'exuberant'],
+            calm: ['calm', 'serene', 'tranquil', 'peaceful', 'quiet', 'soothing', 'restful',
+                   'placid', 'mellow', 'unruffled', 'undisturbed'],
+            intense: ['intense', 'fierce', 'powerful', 'strong', 'mighty', 'forceful',
+                      'ferocious', 'potent', 'severe', 'extreme'],
+            gentle: ['gentle', 'soft', 'tender', 'mild', 'soothing', 'kindly'],
+            peaceful: ['peace', 'peaceful', 'harmonious', 'harmony', 'tranquility'],
+
+            // ---- emotion ----
+            happy: ['happy', 'joy', 'joyful', 'cheerful', 'delighted', 'glad', 'merry',
+                    'pleased', 'elated', 'jubilant', 'content', 'cheer', 'delight'],
+            sad: ['sad', 'sorrow', 'sorrowful', 'mournful', 'gloomy', 'unhappy', 'miserable',
+                  'grief', 'weep', 'tears', 'sobbing', 'woe', 'heartbroken'],
+            angry: ['angry', 'furious', 'enraged', 'wrathful', 'irate', 'livid', 'rage',
+                    'fury', 'hostile', 'aggressive', 'outraged', 'indignant'],
+            romantic: ['romantic', 'love', 'loving', 'passion', 'passionate', 'affection',
+                       'tender', 'intimate', 'sweetheart', 'beloved', 'amorous', 'kiss',
+                       'lover', 'devoted'],
+            lonely: ['lonely', 'loneliness', 'solitude', 'alone', 'isolated', 'forlorn',
+                     'desolate', 'abandoned'],
+            melancholic: ['melancholy', 'melancholic', 'wistful', 'pensive', 'reflective',
+                          'longing', 'yearning', 'nostalgic', 'bittersweet',
+                          'boring', 'boredom', 'tedious', 'dull', 'monotonous', 'bland',
+                          'lifeless', 'listless', 'dreary', 'drab', 'mundane'],
+            scared: ['scared', 'fearful', 'afraid', 'terrified', 'fear', 'dread', 'horror'],
+
+            // ---- mood-complex ----
+            mysterious: ['mysterious', 'mystery', 'enigmatic', 'cryptic', 'secret', 'hidden',
+                         'arcane', 'obscure', 'unknown', 'veiled'],
+            dreamy: ['dreamy', 'dream', 'ethereal', 'ephemeral', 'otherworldly', 'surreal',
+                     'reverie', 'fantasy', 'fantastical'],
+            whimsical: ['whimsical', 'quirky', 'fanciful', 'silly', 'capricious', 'eccentric',
+                        'absurd', 'offbeat'],
+            nostalgic: ['nostalgic', 'nostalgia', 'reminiscent', 'memory', 'bygone',
+                        'yesteryear', 'olden', 'remembered', 'wistful'],
+
+            // ---- style / aesthetic ----
+            gothic: ['gothic', 'macabre', 'morbid', 'grim', 'ominous', 'haunted', 'eerie',
+                     'spectral', 'grotesque', 'creepy', 'sinister', 'menacing', 'cadaverous',
+                     'ghoulish', 'ghastly', 'tomb', 'crypt'],
+            elegant: ['elegant', 'elegance', 'refined', 'graceful', 'sophisticated',
+                      'polished', 'tasteful', 'dignified', 'suave'],
+            minimal: ['minimal', 'simple', 'clean', 'pure', 'basic', 'bare', 'sparse',
+                      'uncluttered', 'unadorned', 'austere', 'spartan'],
+            ornate: ['ornate', 'decorative', 'elaborate', 'fancy', 'embellished', 'baroque',
+                     'intricate', 'adorned'],
+            vintage: ['vintage', 'old', 'ancient', 'antique', 'classic', 'classical',
+                      'historic', 'historical', 'retro', 'traditional', 'aged'],
+            futuristic: ['futuristic', 'future', 'modern', 'advanced', 'progressive',
+                         'cutting-edge'],
+            rustic: ['rustic', 'rural', 'country', 'countryside', 'pastoral', 'homespun',
+                     'weathered', 'handmade', 'farm', 'farmhouse'],
+            luxurious: ['luxurious', 'opulent', 'lavish', 'rich', 'grand', 'regal',
+                        'decadent', 'extravagant', 'sumptuous', 'posh'],
+            industrial: ['industrial', 'mechanical', 'machine', 'concrete', 'steel', 'metal',
+                         'factory', 'rugged', 'riveted'],
+            literary: ['literary', 'poetic', 'prose', 'scholarly', 'academic', 'bookish',
+                       'novel', 'poem', 'poetry', 'page', 'chapter', 'manuscript'],
+
+            // ---- character ----
+            bold: ['bold', 'strong', 'powerful', 'heavy', 'thick', 'massive', 'solid',
+                   'stout', 'assertive'],
+            delicate: ['delicate', 'fragile', 'fine', 'thin', 'dainty', 'slender', 'petite',
+                       'subtle'],
+            serious: ['serious', 'solemn', 'grave', 'formal', 'austere', 'stern', 'sober',
+                      'earnest'],
+            dramatic: ['dramatic', 'theatrical', 'striking', 'impressive', 'spectacular',
+                       'arresting'],
+            playful: ['playful', 'fun', 'amusing', 'humorous', 'jovial', 'lighthearted',
+                      'frolicsome'],
+            loud: ['loud', 'noisy', 'booming', 'thunderous', 'clamorous', 'raucous'],
+
+            // ---- nature ----
+            earthy: ['earth', 'earthy', 'earthen', 'soil', 'ground', 'natural', 'organic',
+                     'wood', 'wooden', 'timber', 'stone', 'clay', 'dirt', 'mud', 'moss',
+                     'loam', 'mineral'],
+            floral: ['floral', 'flower', 'bloom', 'petal', 'rose', 'garden', 'blossom',
+                     'botanical'],
+            aquatic: ['water', 'sea', 'ocean', 'river', 'lake', 'wave', 'aquatic', 'marine',
+                      'tide', 'abyss', 'deep'],
+            celestial: ['star', 'stars', 'moon', 'sun', 'sky', 'cosmic', 'celestial',
+                        'astral', 'galaxy', 'nebula', 'planetary'],
+
+            // ---- tech ----
+            cyber: ['cyber', 'digital', 'electronic', 'tech', 'computer', 'code', 'circuit',
+                    'pixel', 'screen', 'virtual', 'binary', 'algorithm', 'byte', 'software'],
+            electric: ['electric', 'electrical', 'neon', 'fluorescent', 'current', 'voltage',
+                       'spark', 'lightning'],
+
+            // ---- evil / horror ----
+            evil: ['evil', 'demonic', 'hellish', 'infernal', 'wicked', 'cursed', 'damned',
+                   'unholy', 'devil', 'demon', 'satan', 'hell', 'doom', 'sin', 'malevolent',
+                   'malicious', 'vile', 'heinous', 'fiendish'],
+
+            // ---- coziness / intimacy ----
+            cozy: ['cozy', 'comfy', 'snug', 'homey', 'comfortable', 'welcoming', 'inviting'],
+            intimate: ['intimate', 'private', 'close', 'personal', 'familiar'],
+        };
+
+        // Precompile each tag's signal regex for fast scoring
+        const TAG_REGEX = {};
+        for (const tag in TAG_SIGNALS) {
+            const escaped = TAG_SIGNALS[tag].map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+            TAG_REGEX[tag] = new RegExp('\\b(?:' + escaped.join('|') + ')\\b', 'gi');
+        }
+
+
+        // =============================================
+        // STATE
+        // =============================================
+        let currentCards = [];
+        let loadMoreCount = 0;
+        const shownVibeIds = new Set();
+        let activeFilter = 'all';
+        let darkModeOnly = false;
+        let sortMode = 'default';
+
+        // =============================================
+        // UTILITY FUNCTIONS
+        // =============================================
+        function shuffleArray(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        // Deterministic shuffle seeded by a string (same input = same output)
+        function seededShuffle(arr, seed) {
+            const a = [...arr];
+            let h = 0;
+            for (let i = 0; i < seed.length; i++) {
+                h = ((h << 5) - h + seed.charCodeAt(i)) | 0;
+            }
+            for (let i = a.length - 1; i > 0; i--) {
+                h = (h * 16807 + 11) | 0;
+                const j = ((h < 0 ? ~h : h) % (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function hexToRgb(hex) {
+            hex = hex.replace('#', '');
+            if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+            const num = parseInt(hex, 16);
+            return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+        }
+
+        function relativeLuminance(rgb) {
+            const [rs, gs, bs] = [rgb.r, rgb.g, rgb.b].map(c => {
+                c = c / 255;
+                return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+            });
+            return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
+        }
+
+        function contrastRatio(hex1, hex2) {
+            const l1 = relativeLuminance(hexToRgb(hex1));
+            const l2 = relativeLuminance(hexToRgb(hex2));
+            const lighter = Math.max(l1, l2);
+            const darker = Math.min(l1, l2);
+            return (lighter + 0.05) / (darker + 0.05);
+        }
+
+        function isDarkBg(hex) {
+            return relativeLuminance(hexToRgb(hex)) < 0.2;
+        }
+
+        // =============================================
+        // SEMANTIC LOOKUP + MOOD INFERENCE
+        // Uses dictionaryapi.dev (definitions) + Datamuse (triggers, adjectives,
+        // synonyms) so ANY English word gets rich mood-adjacent context to
+        // score against VIBE_TAGS, not just raw definition text.
+        // =============================================
+        const datamuseCache = new Map();
+
+        async function fetchDatamuse(rel, word) {
+            const cacheKey = rel + ':' + word;
+            if (datamuseCache.has(cacheKey)) return datamuseCache.get(cacheKey);
+            try {
+                const res = await fetch('https://api.datamuse.com/words?' + rel + '=' + encodeURIComponent(word) + '&max=50');
+                if (!res.ok) {
+                    datamuseCache.set(cacheKey, []);
+                    return [];
+                }
+                const data = await res.json();
+                const words = data.map(d => d.word).filter(Boolean);
+                datamuseCache.set(cacheKey, words);
+                return words;
+            } catch (err) {
+                datamuseCache.set(cacheKey, []);
+                return [];
+            }
+        }
+
+        // Cache so repeated lookups for the same word do not re-fetch.
+        const definitionCache = new Map();
+
+        // Look up a word against the free Dictionary API.
+        // Returns an array of meaning objects sorted by emotive priority
+        // (adjective > noun > verb > other), or null on failure.
+        // Each meaning: { partOfSpeech, text, snippet, antonyms }
+        // IMPORTANT: antonyms are NEVER added to the scoring text. They are
+        // collected separately so the caller can strip them from the final
+        // scoring blob (so that "hot" doesn't score against "cold").
+        async function lookupDefinition(word) {
+            if (definitionCache.has(word)) return definitionCache.get(word);
+            try {
+                const res = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word));
+                if (!res.ok) {
+                    definitionCache.set(word, null);
+                    return null;
+                }
+                const data = await res.json();
+                const meanings = [];
+                for (const entry of data) {
+                    for (const meaning of (entry.meanings || [])) {
+                        let text = '';
+                        let snippet = '';
+                        const antonyms = [];
+                        if (meaning.synonyms) text += ' ' + meaning.synonyms.join(' ');
+                        if (meaning.antonyms) antonyms.push(...meaning.antonyms);
+                        for (const def of (meaning.definitions || [])) {
+                            if (def.definition) {
+                                text += ' ' + def.definition;
+                                if (!snippet) snippet = def.definition;
+                            }
+                            if (def.example) text += ' ' + def.example;
+                            if (def.synonyms) text += ' ' + def.synonyms.join(' ');
+                            if (def.antonyms) antonyms.push(...def.antonyms);
+                        }
+                        if (text.trim()) {
+                            meanings.push({
+                                partOfSpeech: meaning.partOfSpeech || '',
+                                text: text.toLowerCase().trim(),
+                                snippet,
+                                antonyms: antonyms.map(a => a.toLowerCase()),
+                            });
+                        }
+                    }
+                }
+                if (meanings.length === 0) {
+                    definitionCache.set(word, null);
+                    return null;
+                }
+                // Sort by emotive priority: adjective > noun > verb > other
+                const order = { adjective: 0, noun: 1, adverb: 2, verb: 3 };
+                meanings.sort((a, b) => {
+                    const oa = order[a.partOfSpeech] ?? 4;
+                    const ob = order[b.partOfSpeech] ?? 4;
+                    return oa - ob;
+                });
+                definitionCache.set(word, meanings);
+                return meanings;
+            } catch (err) {
+                definitionCache.set(word, null);
+                return null;
+            }
+        }
+
+        // Given a text blob, compute activation scores for every tag.
+        // Returns an object like { hot: 12, bright: 7, intense: 5 }.
+        function computeTagActivations(text) {
+            const activations = {};
+            if (!text) return activations;
+            for (const tag in TAG_REGEX) {
+                const matches = text.match(TAG_REGEX[tag]);
+                if (matches && matches.length) activations[tag] = matches.length;
+            }
+            return activations;
+        }
+
+        // Score every vibe by summing the activation of its tags.
+        // Returns [{ idx, score, hitTags }, ...] sorted by score descending.
+        function rankVibesByTags(activations) {
+            const results = [];
+            for (let idx = 0; idx < VIBE_TAGS.length; idx++) {
+                const tags = VIBE_TAGS[idx];
+                let score = 0;
+                const hitTags = [];
+                for (const tag of tags) {
+                    if (activations[tag]) {
+                        score += activations[tag];
+                        hitTags.push(tag);
+                    }
+                }
+                if (score > 0) results.push({ idx, score, hitTags });
+            }
+            results.sort((a, b) => b.score - a.score);
+            return results;
+        }
+
+        // Select the top vibes to render. Shows between 3 and 6 cards.
+        // Cuts off when the score drops below half of the top score to keep
+        // results tight and only return strong matches.
+        function selectTopVibes(ranked) {
+            if (ranked.length === 0) return [];
+            const topScore = ranked[0].score;
+            const threshold = topScore / 2;
+            const strong = ranked.filter(r => r.score >= threshold);
+            return strong.slice(0, 6);
+        }
+
+        // Extract the top activated tags for display to the user.
+        function topActiveTags(activations, n) {
+            const entries = Object.entries(activations).sort((a, b) => b[1] - a[1]);
+            return entries.slice(0, n).map(e => e[0]);
+        }
+
+
+        // =============================================
+        // CARD RENDERING
+        // =============================================
+        function createCardHTML(config, delay) {
+            const escName = escapeHtml(config.name);
+            return `<article class="vibe-card reveal group relative aspect-[3/4] rounded-sm overflow-hidden flex flex-col shadow-2xl shadow-black/50" data-category="${config.category}" data-vibe-id="${config.id}" style="background-color:${config.bg};border:1px solid ${config.border};transition-delay:${delay}ms;" aria-label="${escName} font pairing">
+                <div class="card-overlay absolute inset-0 bg-black/85 backdrop-blur-sm z-20 p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono text-white/50">${config.id}</span>
+                            <span class="text-xs font-mono text-white/40 uppercase tracking-widest">${escapeHtml(config.category)}</span>
+                        </div>
+                        <h3 class="text-xl font-medium text-white mb-2">${escName}</h3>
+                        <div class="space-y-2 mt-6">
+                            <div class="flex justify-between text-sm border-b border-white/10 pb-2">
+                                <span class="text-white/50">H1</span>
+                                <span class="text-white" style="font-family:${config.h1FontFamily};font-style:${config.h1Style};">${config.h1Font}</span>
+                            </div>
+                            <div class="flex justify-between text-sm border-b border-white/10 pb-2">
+                                <span class="text-white/50">Body</span>
+                                <span class="text-white" style="font-family:${config.bodyFontFamily};">${config.bodyFont}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="copy-css-btn w-full py-3 bg-white text-black text-sm font-medium rounded-sm hover:bg-gray-200 transition-colors" data-vibe-id="${config.id}" aria-label="Copy CSS for ${escName}">Copy CSS</button>
+                </div>
+
+                <div class="flex-1 p-6 sm:p-8 flex flex-col relative z-10">
+                    <div class="mb-auto" style="color:${config.textColor};">
+                        <div class="text-[80px] leading-none tracking-tight mb-4 ${config.h1Weight}" style="font-family:${config.h1FontFamily};font-style:${config.h1Style};">Aa</div>
+                        <h4 class="text-3xl leading-tight mb-3 ${config.h1Weight}" style="font-family:${config.h1FontFamily};font-style:${config.h1Style};">${config.sampleHeading}</h4>
+                        <p class="text-xs tracking-wide leading-relaxed opacity-70 ${config.bodyWeight}" style="font-family:${config.bodyFontFamily};">
+                            ${config.sampleBody}
+                        </p>
+                    </div>
+                    <div class="mt-8 flex items-end justify-between">
+                        <div class="flex gap-2">
+                            ${config.palette.map(c => `<div class="w-6 h-6 rounded-sm shadow-sm border border-black/10" style="background-color:${c};"></div>`).join('')}
+                        </div>
+                        <div class="w-12 h-1 rounded-sm" style="background-color:${config.textColor};opacity:0.2;"></div>
+                    </div>
+                </div>
+            </article>`;
+        }
+
+        function renderCards(configs, container, append) {
+            if (!append) container.innerHTML = '';
+            const startIndex = append ? container.children.length : 0;
+            const fragment = document.createDocumentFragment();
+            const tempDiv = document.createElement('div');
+
+            configs.forEach((config, i) => {
+                tempDiv.innerHTML = createCardHTML(config, (startIndex + i) * 100);
+                fragment.appendChild(tempDiv.firstElementChild);
+            });
+
+            container.appendChild(fragment);
+
+            // Observe new cards for reveal
+            const newCards = container.querySelectorAll('.vibe-card.reveal:not(.active)');
+            newCards.forEach(el => observer.observe(el));
+
+            applyFiltersAndSort();
+        }
+
+        // =============================================
+        // FILTERING AND SORTING
+        // =============================================
+        function applyFiltersAndSort() {
+            const grid = document.getElementById('vibe-grid');
+            const cards = Array.from(grid.querySelectorAll('.vibe-card'));
+
+            cards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const vibeId = card.getAttribute('data-vibe-id');
+                const config = VIBE_CONFIGS.find(c => c.id === vibeId);
+                let visible = true;
+
+                if (activeFilter !== 'all' && category !== activeFilter) {
+                    visible = false;
+                }
+
+                if (darkModeOnly && config && !isDarkBg(config.bg)) {
+                    visible = false;
+                }
+
+                card.style.display = visible ? '' : 'none';
+            });
+
+            if (sortMode !== 'default') {
+                const visibleCards = cards.filter(c => c.style.display !== 'none');
+                if (sortMode === 'newest') {
+                    visibleCards.reverse();
+                    visibleCards.forEach(c => grid.appendChild(c));
+                } else if (sortMode === 'contrast') {
+                    visibleCards.sort((a, b) => {
+                        const ca = VIBE_CONFIGS.find(c => c.id === a.getAttribute('data-vibe-id'));
+                        const cb = VIBE_CONFIGS.find(c => c.id === b.getAttribute('data-vibe-id'));
+                        if (!ca || !cb) return 0;
+                        return contrastRatio(cb.bg, cb.textColor) - contrastRatio(ca.bg, ca.textColor);
+                    });
+                    visibleCards.forEach(c => grid.appendChild(c));
+                }
+            }
+        }
+
+        // =============================================
+        // INTERSECTION OBSERVER
+        // =============================================
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // =============================================
+        // INITIAL RENDER
+        // =============================================
+        const grid = document.getElementById('vibe-grid');
+        currentCards = VIBE_CONFIGS.slice(0, 6);
+        currentCards.forEach(c => shownVibeIds.add(c.id));
+        renderCards(currentCards, grid, false);
+
+        // =============================================
+        // SEARCH INPUT
+        // =============================================
+        const searchInput = document.getElementById('vibe-search');
+
+        const searchInfo = document.getElementById('search-info');
+        const searchInfoIcon = document.getElementById('search-info-icon');
+        const searchInfoText = document.getElementById('search-info-text');
+        let currentSearchState = null;
+
+        function showSearchState(state, html) {
+            // state: 'loading' | 'error' | 'result'
+            currentSearchState = state;
+            searchInfo.classList.remove('hidden');
+            searchInfoText.innerHTML = html;
+            if (state === 'loading') {
+                searchInfoIcon.className = 'ph ph-circle-notch animate-spin align-middle mr-2';
+                searchInfo.classList.remove('text-red-400');
+                searchInfo.classList.add('text-ui-muted');
+            } else if (state === 'error') {
+                searchInfoIcon.className = 'ph ph-warning-circle align-middle mr-2';
+                searchInfo.classList.add('text-red-400');
+                searchInfo.classList.remove('text-ui-muted');
+            } else if (state === 'result') {
+                searchInfoIcon.className = 'ph ph-check-circle align-middle mr-2';
+                searchInfo.classList.remove('text-red-400');
+                searchInfo.classList.add('text-ui-muted');
+            }
+        }
+        function clearSearchInfo() {
+            currentSearchState = null;
+            searchInfo.classList.add('hidden');
+        }
+
+        // Hide info as soon as the user starts editing again - but not during an in-flight lookup
+        searchInput.addEventListener('input', () => {
+            if (currentSearchState !== 'loading') clearSearchInfo();
+        });
+
+        // Header magnifying glass focuses the main input
+        document.getElementById('header-search-btn').addEventListener('click', () => {
+            switchView('gallery');
+            const input = document.getElementById('vibe-search');
+            input.focus();
+            input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Clickable search suggestions
+        document.querySelectorAll('.search-suggestion').forEach(btn => {
+            btn.addEventListener('click', () => {
+                searchInput.value = btn.getAttribute('data-q');
+                handleSearch();
+            });
+        });
+
+        // Generate stemmed variants of a word to match against the keyword library.
+        // Strips common english suffixes so "loving"/"loved"/"lovely" all hit "love".
+        function stemVariants(word) {
+            const variants = new Set([word]);
+            const suffixes = [
+                'ings', 'ing', 'edly', 'ed', 'ies', 'es', 's',
+                'ly', 'ness', 'ment', 'ful', 'less', 'hood',
+                'ish', 'ous', 'ive', 'ation', 'tion', 'ity',
+                'er', 'est', 'able', 'ible', 'al', 'ic',
+            ];
+            for (const suf of suffixes) {
+                if (word.length > suf.length + 2 && word.endsWith(suf)) {
+                    const stem = word.slice(0, -suf.length);
+                    variants.add(stem);
+                    // For -ing/-ed, also try restoring a doubled consonant: running -> run
+                    if ((suf === 'ing' || suf === 'ed') && stem.length >= 3) {
+                        const last = stem[stem.length - 1];
+                        const second = stem[stem.length - 2];
+                        if (last === second && 'bdfgklmnprstvz'.includes(last)) {
+                            variants.add(stem.slice(0, -1));
+                        }
+                        // Also try restoring an 'e': loving -> love
+                        variants.add(stem + 'e');
+                    }
+                    // For -ies, restore 'y': cities -> city
+                    if (suf === 'ies') variants.add(stem + 'y');
+                }
+            }
+            return Array.from(variants);
+        }
+
+        function escapeHtml(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function renderSelected(selected, hideLoadMore) {
+            const existingCards = grid.querySelectorAll('.vibe-card');
+            existingCards.forEach(card => card.classList.remove('active'));
+            setTimeout(() => {
+                currentCards = selected;
+                loadMoreCount = 0;
+                shownVibeIds.clear();
+                selected.forEach(c => shownVibeIds.add(c.id));
+                renderCards(selected, grid, false);
+                if (hideLoadMore) {
+                    document.getElementById('load-more-section').style.display = 'none';
+                } else {
+                    document.getElementById('load-more-section').style.display = '';
+                    updateLoadMoreButton();
+                }
+            }, 400);
+        }
+
+        // Reset the filter row to "All Vibes" (used when a search applies new results).
+        function resetFilterToAll() {
+            activeFilter = 'all';
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                const isAll = b.getAttribute('data-filter') === 'all';
+                b.classList.toggle('bg-white', isAll);
+                b.classList.toggle('text-black', isAll);
+                b.classList.toggle('border', !isAll);
+                b.classList.toggle('border-ui-border', !isAll);
+                b.classList.toggle('bg-ui-surface', !isAll);
+                b.classList.toggle('text-ui-muted', !isAll);
+                b.setAttribute('aria-selected', String(isAll));
+            });
+        }
+
+        // Apply a ranked set of vibes (from tag-based scoring) to the grid
+        // and show the matched tag summary + definition snippet.
+        function applyRanked(ranked, activations, rawQuery, meaning) {
+            searchInput.blur();
+            resetFilterToAll();
+            const topVibes = selectTopVibes(ranked);
+            const selected = topVibes.map(r => VIBE_CONFIGS[r.idx]);
+
+            const tagLabels = topActiveTags(activations, 4).join(', ');
+            let html = '<span class="text-white">Tags: ' + escapeHtml(tagLabels || 'direct match') + '</span>';
+            if (meaning) {
+                const pos = meaning.partOfSpeech ? ' <span class="italic">(' + escapeHtml(meaning.partOfSpeech) + ')</span>' : '';
+                html += ' &middot; <span class="text-ui-muted">' + escapeHtml(rawQuery) + pos + ': ' + escapeHtml(meaning.snippet) + '</span>';
+            } else {
+                html += ' &middot; <span class="text-ui-muted">from "' + escapeHtml(rawQuery) + '"</span>';
+            }
+            showSearchState('result', html);
+
+            renderSelected(selected, true);
+        }
+
+        // Build a richly weighted text blob for scoring. Adjectives from
+        // Datamuse are the strongest mood signal, so they are repeated for weight.
+        // Dictionary meanings are weighted by part of speech (adjective > noun > verb).
+        function buildSemanticBlob(meanings, triggers, adjectives, synonyms) {
+            let text = '';
+            // Datamuse adjectives: strongest signal, repeat x4
+            if (adjectives && adjectives.length) {
+                const adjBlob = adjectives.join(' ');
+                text += ' ' + adjBlob + ' ' + adjBlob + ' ' + adjBlob + ' ' + adjBlob;
+            }
+            // Datamuse triggers: strong signal, repeat x2
+            if (triggers && triggers.length) {
+                const trigBlob = triggers.join(' ');
+                text += ' ' + trigBlob + ' ' + trigBlob;
+            }
+            // Datamuse means-like synonyms: moderate signal, x1
+            if (synonyms && synonyms.length) {
+                text += ' ' + synonyms.join(' ');
+            }
+            // Dictionary meanings, weighted by part of speech
+            if (meanings && meanings.length) {
+                const posWeight = { adjective: 3, adverb: 2, noun: 2, verb: 1 };
+                for (const m of meanings) {
+                    const w = posWeight[m.partOfSpeech] ?? 1;
+                    for (let i = 0; i < w; i++) text += ' ' + m.text;
+                }
+            }
+            return text.toLowerCase();
+        }
+
+        // Remove antonym words (and their stem variants) from a scoring blob so
+        // the score for "hot" doesn't accidentally include matches for "cold".
+        function stripAntonymsFromBlob(blob, antonyms) {
+            if (!antonyms || antonyms.length === 0) return blob;
+            const forbidden = new Set();
+            for (const a of antonyms) {
+                const lc = a.toLowerCase();
+                forbidden.add(lc);
+                for (const v of stemVariants(lc)) forbidden.add(v);
+            }
+            const escaped = Array.from(forbidden)
+                .filter(w => w.length >= 2)
+                .map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+            if (escaped.length === 0) return blob;
+            const re = new RegExp('\\b(?:' + escaped.join('|') + ')\\b', 'gi');
+            return blob.replace(re, ' ');
+        }
+
+        let searchInFlight = false;
+
+        async function handleSearch() {
+            if (searchInFlight) return;
+            const rawQuery = searchInput.value.trim();
+            if (rawQuery === '') return;
+            const query = rawQuery.toLowerCase();
+
+            // Step 1: try instant tag activation from the query itself and its stems.
+            // If the raw query word is a signal for any tag, we can skip the API call.
+            {
+                const localText = stemVariants(query).join(' ') + ' ' + query;
+                const localActivations = computeTagActivations(localText);
+                if (Object.keys(localActivations).length > 0) {
+                    const ranked = rankVibesByTags(localActivations);
+                    if (ranked.length > 0) {
+                        applyRanked(ranked, localActivations, rawQuery, null);
+                        return;
+                    }
+                }
+            }
+
+            // Step 2: fetch dictionary + datamuse in parallel, build a blob,
+            // strip antonyms, compute tag activations, rank vibes.
+            searchInFlight = true;
+            showSearchState('loading', 'Looking up "' + escapeHtml(rawQuery) + '"...');
+            try {
+                const candidates = [query, ...stemVariants(query).filter(v => v !== query)];
+
+                let meanings = null;
+                let triggers = [];
+                let adjectives = [];
+                let synonyms = [];
+                let datamuseAntonyms = [];
+
+                for (const c of candidates) {
+                    const [m, t, a, s, ant] = await Promise.all([
+                        lookupDefinition(c),
+                        fetchDatamuse('rel_trg', c),
+                        fetchDatamuse('rel_jjb', c),
+                        fetchDatamuse('ml', c),
+                        fetchDatamuse('rel_ant', c),
+                    ]);
+                    if (m || t.length || a.length || s.length) {
+                        meanings = m;
+                        triggers = t;
+                        adjectives = a;
+                        synonyms = s;
+                        datamuseAntonyms = ant;
+                        break;
+                    }
+                }
+
+                if (!meanings && triggers.length === 0 && adjectives.length === 0 && synonyms.length === 0) {
+                    showSearchState('error', '&ldquo;' + escapeHtml(rawQuery) + '&rdquo; isn\'t a recognized word. Try a real word, feeling, or aesthetic.');
+                    return;
+                }
+
+                // Collect antonyms so opposites never leak into scoring.
+                const allAntonyms = [...datamuseAntonyms];
+                if (meanings) {
+                    for (const m of meanings) {
+                        if (m.antonyms) allAntonyms.push(...m.antonyms);
+                    }
+                }
+
+                const rawBlob = buildSemanticBlob(meanings, triggers, adjectives, synonyms);
+                const blob = stripAntonymsFromBlob(rawBlob, allAntonyms);
+                const activations = computeTagActivations(blob);
+                const ranked = rankVibesByTags(activations);
+
+                if (ranked.length === 0) {
+                    const primary = meanings && meanings[0];
+                    const extra = primary ? (' (' + escapeHtml(primary.partOfSpeech) + '): ' + escapeHtml(primary.snippet)) : '';
+                    showSearchState('error', 'Found "' + escapeHtml(rawQuery) + '"' + extra + ' &mdash; but no vibe tags matched. Try a more emotive word.');
+                    return;
+                }
+
+                const displayMeaning = meanings && meanings[0];
+                applyRanked(ranked, activations, rawQuery, displayMeaning);
+            } finally {
+                searchInFlight = false;
+            }
+        }
+
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleSearch();
+            }
+        });
+
+        // =============================================
+        // FILTER BUTTONS
+        // =============================================
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-white', 'text-black');
+                    b.classList.add('border', 'border-ui-border', 'bg-ui-surface', 'text-ui-muted');
+                    b.setAttribute('aria-selected', 'false');
+                });
+                btn.classList.remove('border', 'border-ui-border', 'bg-ui-surface', 'text-ui-muted');
+                btn.classList.add('bg-white', 'text-black');
+                btn.setAttribute('aria-selected', 'true');
+
+                activeFilter = btn.getAttribute('data-filter');
+                applyFiltersAndSort();
+
+                // Hide Load More when filtering so appended random cards don't break the filter
+                const loadMoreSection = document.getElementById('load-more-section');
+                if (loadMoreSection) {
+                    loadMoreSection.style.display = activeFilter === 'all' ? '' : 'none';
+                }
+            });
+        });
+
+        // =============================================
+        // COPY CSS
+        // =============================================
+        const toast = document.getElementById('copy-toast');
+        let toastTimeout;
+
+        function showToast() {
+            toast.style.opacity = '1';
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 2500);
+        }
+
+        function copyToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text);
+            }
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            return Promise.resolve();
+        }
+
+        grid.addEventListener('click', (e) => {
+            const copyBtn = e.target.closest('.copy-css-btn');
+            if (copyBtn) {
+                const vibeId = copyBtn.getAttribute('data-vibe-id');
+                const config = VIBE_CONFIGS.find(c => c.id === vibeId);
+                if (config) {
+                    copyToClipboard(config.cssSnippet).then(() => {
+                        showToast();
+                    });
+                }
+            }
+        });
+
+        // =============================================
+        // VIEW SWITCHING
+        // =============================================
+        const views = {
+            gallery: document.getElementById('view-gallery'),
+            typefaces: document.getElementById('view-typefaces'),
+        };
+        const navLinks = document.querySelectorAll('.nav-link');
+        const primaryNavLinks = document.querySelectorAll('header nav .nav-link');
+        let currentView = 'gallery';
+
+        function switchView(viewName) {
+            if (!views[viewName] || currentView === viewName) return;
+            currentView = viewName;
+
+            Object.entries(views).forEach(([name, el]) => {
+                el.classList.toggle('hidden', name !== viewName);
+            });
+
+            primaryNavLinks.forEach(link => {
+                if (link.getAttribute('data-view') === viewName) {
+                    link.classList.add('text-white');
+                    link.classList.remove('hover:text-white', 'text-ui-muted');
+                    link.setAttribute('aria-current', 'page');
+                } else {
+                    link.classList.remove('text-white');
+                    link.classList.add('hover:text-white');
+                    link.removeAttribute('aria-current');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (viewName === 'typefaces') renderTypefacesView();
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchView(link.getAttribute('data-view'));
+            });
+        });
+
+        // =============================================
+        // TYPEFACES VIEW
+        // =============================================
+        const TYPEFACE_DATA = [
+            {
+                name: 'Cormorant Garamond',
+                family: "'Cormorant Garamond', serif",
+                category: 'Serif',
+                weights: [
+                    { label: 'Regular', value: 400, style: 'normal' },
+                    { label: 'Semibold', value: 600, style: 'normal' },
+                    { label: 'Italic', value: 400, style: 'italic' },
+                ],
+                description: 'A display serif inspired by Claude Garamont. Tall, fine letterforms with high contrast and elegant proportions.',
+                sample: 'The quick brown fox jumps over the lazy dog',
+            },
+            {
+                name: 'Playfair Display',
+                family: "'Playfair Display', serif",
+                category: 'Serif',
+                weights: [
+                    { label: 'Regular', value: 400, style: 'normal' },
+                    { label: 'Bold', value: 700, style: 'normal' },
+                    { label: 'Italic', value: 400, style: 'italic' },
+                ],
+                description: 'A transitional design with high contrast and delicate hairlines. Built for editorial headlines.',
+                sample: 'The quick brown fox jumps over the lazy dog',
+            },
+            {
+                name: 'DM Serif Display',
+                family: "'DM Serif Display', serif",
+                category: 'Serif',
+                weights: [
+                    { label: 'Regular', value: 400, style: 'normal' },
+                    { label: 'Italic', value: 400, style: 'italic' },
+                ],
+                description: 'A warm, slightly rounded serif designed for large display sizes. Evokes nostalgia and traditional print.',
+                sample: 'The quick brown fox jumps over the lazy dog',
+            },
+            {
+                name: 'Newsreader',
+                family: "'Newsreader', serif",
+                category: 'Serif',
+                weights: [
+                    { label: 'Regular', value: 400, style: 'normal' },
+                    { label: 'Semibold', value: 600, style: 'normal' },
+                    { label: 'Italic', value: 400, style: 'italic' },
+                ],
+                description: 'An optical-size serif family designed for readability at any size. Literary and refined.',
+                sample: 'The quick brown fox jumps over the lazy dog',
+            },
+            {
+                name: 'Bricolage Grotesque',
+                family: "'Bricolage Grotesque', sans-serif",
+                category: 'Sans Serif',
+                weights: [
+                    { label: 'Light', value: 300, style: 'normal' },
+                    { label: 'Regular', value: 400, style: 'normal' },
+                    { label: 'Semibold', value: 600, style: 'normal' },
+                    { label: 'Black', value: 800, style: 'normal' },
+                ],
+                description: 'A variable grotesque with personality. Ranges from clean and modern at light weights to bold and expressive at heavy weights.',
+                sample: 'The quick brown fox jumps over the lazy dog',
+            },
+            {
+                name: 'Inter',
+                family: "'Inter', sans-serif",
+                category: 'Sans Serif',
+                weights: [
+                    { label: 'Light', value: 300, style: 'normal' },
+                    { label: 'Regular', value: 400, style: 'normal' },
+                    { label: 'Medium', value: 500, style: 'normal' },
+                    { label: 'Bold', value: 700, style: 'normal' },
+                ],
+                description: 'A typeface designed for computer screens. Tall x-height and open apertures for maximum legibility at small sizes.',
+                sample: 'The quick brown fox jumps over the lazy dog',
+            },
+            {
+                name: 'Space Grotesk',
+                family: "'Space Grotesk', sans-serif",
+                category: 'Sans Serif',
+                weights: [
+                    { label: 'Light', value: 300, style: 'normal' },
+                    { label: 'Regular', value: 400, style: 'normal' },
+                    { label: 'Bold', value: 700, style: 'normal' },
+                ],
+                description: 'A proportional sans derived from Space Mono. Geometric, clean, and slightly technical in character.',
+                sample: 'The quick brown fox jumps over the lazy dog',
+            },
+            {
+                name: 'JetBrains Mono',
+                family: "'JetBrains Mono', monospace",
+                category: 'Monospace',
+                weights: [
+                    { label: 'Regular', value: 400, style: 'normal' },
+                    { label: 'Semibold', value: 600, style: 'normal' },
+                    { label: 'Bold', value: 700, style: 'normal' },
+                ],
+                description: 'A monospace typeface built for developers. Increased height for a better reading experience in code.',
+                sample: 'const font = await loadTypeface();',
+            },
+            {
+                name: 'Space Mono',
+                family: "'Space Mono', monospace",
+                category: 'Monospace',
+                weights: [
+                    { label: 'Regular', value: 400, style: 'normal' },
+                    { label: 'Bold', value: 700, style: 'normal' },
+                ],
+                description: 'A fixed-width type family with geometric forms. Originally designed for editorial and display use.',
+                sample: 'const font = await loadTypeface();',
+            },
+            {
+                name: 'Inconsolata',
+                family: "'Inconsolata', monospace",
+                category: 'Monospace',
+                weights: [
+                    { label: 'Regular', value: 400, style: 'normal' },
+                    { label: 'Bold', value: 700, style: 'normal' },
+                ],
+                description: 'A monospace font inspired by Consolas. Clean, neutral, and highly readable at small sizes.',
+                sample: 'const font = await loadTypeface();',
+            },
+        ];
+
+        function getVibesUsingFont(fontName) {
+            return VIBE_CONFIGS.filter(c =>
+                c.h1FontFamily.includes(fontName) || c.bodyFontFamily.includes(fontName)
+            );
+        }
+
+        function renderTypefacesView() {
+            const container = document.getElementById('typefaces-list');
+            container.innerHTML = '';
+
+            const categories = ['Serif', 'Sans Serif', 'Monospace'];
+
+            categories.forEach(cat => {
+                const fonts = TYPEFACE_DATA.filter(f => f.category === cat);
+                if (fonts.length === 0) return;
+
+                const catHeader = document.createElement('div');
+                catHeader.className = 'mb-8 mt-12 first:mt-0';
+                catHeader.innerHTML = `<span class="text-xs uppercase tracking-[0.2em] text-ui-muted font-semibold">${cat}</span>`;
+                container.appendChild(catHeader);
+
+                fonts.forEach(font => {
+                    const vibesUsing = getVibesUsingFont(font.name);
+                    const el = document.createElement('div');
+                    el.className = 'border-b border-ui-border py-10 reveal';
+
+                    el.innerHTML = `
+                        <div class="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-8 lg:gap-16">
+                            <div>
+                                <h3 class="text-2xl font-medium text-white mb-2">${font.name}</h3>
+                                <p class="text-sm text-ui-muted mb-4 leading-relaxed">${font.description}</p>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    ${font.weights.map(w => `<span class="px-2 py-1 bg-ui-surface border border-ui-border text-xs font-mono text-ui-muted">${w.label}</span>`).join('')}
+                                </div>
+                                ${vibesUsing.length > 0 ? `
+                                    <div class="mt-4">
+                                        <span class="text-xs uppercase tracking-[0.15em] text-ui-muted font-semibold block mb-2">Used in</span>
+                                        <div class="flex flex-wrap gap-2">
+                                            ${vibesUsing.map(v => `<button class="typeface-vibe-link px-2 py-1 bg-ui-surface border border-ui-border text-xs text-ui-muted hover:text-white hover:border-ui-muted transition-colors cursor-pointer" data-vibe-id="${v.id}" aria-label="View ${escapeHtml(v.name)} in gallery">${escapeHtml(v.name)}</button>`).join('')}
+                                        </div>
+                                    </div>
+                                ` : ''}
+                            </div>
+                            <div class="space-y-6">
+                                <div class="text-[72px] sm:text-[96px] leading-none tracking-tight text-white" style="font-family:${font.family};font-weight:${font.weights[0].value};">Aa</div>
+                                <div class="text-3xl sm:text-4xl leading-tight text-white/90" style="font-family:${font.family};font-weight:${font.weights[0].value};">${font.sample}</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-ui-border">
+                                    ${font.weights.map(w => `
+                                        <div>
+                                            <span class="text-xs font-mono text-ui-muted block mb-1">${w.label} ${w.value}${w.style === 'italic' ? ' italic' : ''}</span>
+                                            <p class="text-lg text-white/80 leading-relaxed" style="font-family:${font.family};font-weight:${w.value};font-style:${w.style};">
+                                                Hamburgefonstiv 0123456789
+                                            </p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    container.appendChild(el);
+                });
+            });
+
+            container.querySelectorAll('.reveal:not(.active)').forEach(el => observer.observe(el));
+        }
+
+        // Click handler for "Used in" vibe links on typefaces page.
+        // Jumps to the gallery and scrolls the matching card into view.
+        document.getElementById('typefaces-list').addEventListener('click', (e) => {
+            const vibeLink = e.target.closest('.typeface-vibe-link');
+            if (!vibeLink) return;
+            const vibeId = vibeLink.getAttribute('data-vibe-id');
+            switchView('gallery');
+            // Wait for the view to become visible, then find and highlight the card.
+            setTimeout(() => {
+                const grid = document.getElementById('vibe-grid');
+                const card = grid.querySelector('[data-vibe-id="' + CSS.escape(vibeId) + '"]');
+                if (card) {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    card.style.boxShadow = '0 0 0 2px #ffffff, 0 25px 50px -12px rgba(0,0,0,0.6)';
+                    setTimeout(() => { card.style.boxShadow = ''; }, 1800);
+                }
+            }, 100);
+        });
+
+        // =============================================
+        // LOAD MORE
+        // =============================================
+        const loadMoreBtn = document.getElementById('load-more-btn');
+        const loadMoreSection = document.getElementById('load-more-section');
+
+        function updateLoadMoreButton() {
+            const remaining = VIBE_CONFIGS.filter(c => !shownVibeIds.has(c.id));
+            if (loadMoreCount >= 3 || remaining.length === 0) {
+                loadMoreBtn.style.display = 'none';
+                let msg = loadMoreSection.querySelector('.all-vibes-msg');
+                if (!msg) {
+                    msg = document.createElement('span');
+                    msg.className = 'all-vibes-msg font-mono text-ui-muted text-sm';
+                    msg.textContent = 'You have seen all vibes';
+                    loadMoreSection.appendChild(msg);
+                }
+            } else {
+                loadMoreBtn.style.display = '';
+                const msg = loadMoreSection.querySelector('.all-vibes-msg');
+                if (msg) msg.remove();
+            }
+        }
+
+        loadMoreBtn.addEventListener('click', () => {
+            const remaining = VIBE_CONFIGS.filter(c => !shownVibeIds.has(c.id));
+            if (loadMoreCount >= 3 || remaining.length === 0) return;
+            loadMoreCount++;
+
+            const newConfigs = shuffleArray(remaining).slice(0, 6);
+            newConfigs.forEach(c => shownVibeIds.add(c.id));
+            renderCards(newConfigs, grid, true);
+            updateLoadMoreButton();
+        });
+
+        // =============================================
+        // ADVANCED PANEL
+        // =============================================
+        const advancedBtn = document.getElementById('advanced-btn');
+        const advancedPanel = document.getElementById('advanced-panel');
+
+        advancedBtn.addEventListener('click', () => {
+            const isOpen = advancedPanel.classList.toggle('hidden') === false;
+            advancedBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        document.getElementById('dark-mode-toggle').addEventListener('change', (e) => {
+            darkModeOnly = e.target.checked;
+            applyFiltersAndSort();
+        });
+
+        document.getElementById('sort-select').addEventListener('change', (e) => {
+            sortMode = e.target.value;
+            applyFiltersAndSort();
+        });
+    </script>
+</body>
+</html>
